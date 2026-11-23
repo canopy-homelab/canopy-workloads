@@ -27,6 +27,7 @@ docker compose --env-file .env up -d
 * **`deployments.yaml`**: Authoritative workload admission registry (`schemaVersion: "1.0"`).
 * **`gitea/`**: Self-hosted Git service and code repository.
 * **`gitea_runner/`**: Standalone Gitea Actions CI/CD runner (`act_runner`).
+* **`github_runner/`**: Ephemeral Nix-enabled GitHub Actions self-hosted runner.
 * **`snappymail/`**: Lightweight webmail client.
 * **`jellyfin/`**: Media server and streaming hub.
 * **`armonia/`**: Armonía del Ser API and operator dashboard.

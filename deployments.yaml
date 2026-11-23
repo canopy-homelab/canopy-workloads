@@ -12,6 +12,10 @@ repositories:
     aliases:
       - "act_runner"
       - "runner"
+  github_runner:
+    path: "~/Workloads/github_runner"
+    aliases:
+      - "gh-runner"
   snappymail:
     path: "~/Workloads/snappymail"
     aliases:

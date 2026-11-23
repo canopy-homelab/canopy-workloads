@@ -1,0 +1,17 @@
+schemaVersion: "1.0"
+name: "github_runner"
+aliases:
+  - "gh-runner"
+domain: "internal"
+description: "Ephemeral Nix-enabled GitHub Actions Self-Hosted Runner"
+visible: false
+auth: false
+networks:
+  - default
+deployment:
+  strategy: "compose"
+  branch: "main"
+  actions:
+    - git_pull
+    - compose_build
+    - compose_up

@@ -19,6 +19,7 @@ services:
       - "${SSH_PORT:-2223}:22"
     volumes:
       - ../../var/lib/homelab/gitea:/data
+      - ./robots.txt:/data/gitea/public/robots.txt:ro
     networks:
       - proxy-net
     labels:
@@ -28,6 +29,7 @@ services:
       - "traefik.http.routers.${CONTAINER_NAME:-gitea}.entrypoints=${HTTPS_ENTRYPOINT:-websecure}"
       - "traefik.http.routers.${CONTAINER_NAME:-gitea}.tls=true"
       - "traefik.http.routers.${CONTAINER_NAME:-gitea}.tls.certresolver=${CERT_RESOLVER:-myresolver}"
+      - "traefik.http.routers.${CONTAINER_NAME:-gitea}.middlewares=${RATE_LIMIT_MIDDLEWARE:-public-ratelimit@docker}"
       - "traefik.http.routers.${CONTAINER_NAME:-gitea}.service=${CONTAINER_NAME:-gitea}-svc"
       # HTTP to HTTPS Redirect Router
       - "traefik.http.routers.${CONTAINER_NAME:-gitea}-red.rule=Host(`${SERVICE_DOMAIN}`)"

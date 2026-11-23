@@ -1,25 +1,44 @@
+x-runner-common: &runner-common
+  image: ${RUNNER_IMAGE:-github-runner:local}
+  restart: unless-stopped
+  environment: &runner-env
+    EPHEMERAL: ${EPHEMERAL:-true}
+    RUN_AS_ROOT: "false"
+    DISABLE_AUTO_UPDATE: ${DISABLE_AUTO_UPDATE:-true}
+    RUNNER_WORKDIR: /data/work
+    APP_ID: ${GITHUB_RUNNER_APP_ID:-}
+    APP_PRIVATE_KEY_B64: ${GITHUB_RUNNER_APP_PRIVATE_KEY_B64:-}
+    LABELS: ${GITHUB_RUNNER_LABELS:-self-hosted,linux,x64,nix}
+
 services:
   github_runner:
+    <<: *runner-common
     build: .
-    image: ${RUNNER_IMAGE:-github-runner:local}
     container_name: ${CONTAINER_NAME:-github_runner}
-    restart: unless-stopped
     environment:
-      - EPHEMERAL=${EPHEMERAL:-true}
-      - RUN_AS_ROOT=false
-      - DISABLE_AUTO_UPDATE=${DISABLE_AUTO_UPDATE:-true}
-      - RUNNER_WORKDIR=/data/work
-      - RUNNER_NAME=${GITHUB_RUNNER_NAME:-homelab-github-runner}
-      - RUNNER_SCOPE=${GITHUB_RUNNER_SCOPE:-org}
-      - ORG_NAME=${GITHUB_RUNNER_ORG_NAME:-}
-      - REPO_URL=${GITHUB_RUNNER_REPO_URL:-}
-      - APP_ID=${GITHUB_RUNNER_APP_ID:-}
-      - APP_LOGIN=${GITHUB_RUNNER_APP_LOGIN:-}
-      - APP_PRIVATE_KEY_B64=${GITHUB_RUNNER_APP_PRIVATE_KEY_B64:-}
-      - LABELS=${GITHUB_RUNNER_LABELS:-self-hosted,linux,x64,nix}
+      <<: *runner-env
+      RUNNER_NAME: ${GITHUB_RUNNER_NAME:-homelab-github-runner}
+      RUNNER_SCOPE: ${GITHUB_RUNNER_SCOPE:-repo}
+      APP_LOGIN: ${GITHUB_RUNNER_APP_LOGIN:-kiskaadee}
+      REPO_URL: ${GITHUB_RUNNER_REPO_URL:-}
+      ORG_NAME: ${GITHUB_RUNNER_ORG_NAME:-}
     volumes:
       - ../../var/lib/homelab/github_runner:/data
       - nix-store:/nix
+
+  # To add an organization runner later (reusing the same built image, App ID/key, and nix-store):
+  # github_runner_canopy:
+  #   <<: *runner-common
+  #   container_name: github_runner_canopy
+  #   environment:
+  #     <<: *runner-env
+  #     RUNNER_NAME: homelab-runner-canopy
+  #     RUNNER_SCOPE: org
+  #     APP_LOGIN: canopy
+  #     ORG_NAME: canopy
+  #   volumes:
+  #     - ../../var/lib/homelab/github_runner/canopy:/data
+  #     - nix-store:/nix
 
 volumes:
   nix-store: {}

@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /*/*/pulls
+Disallow: /*/*/issues
+Disallow: /*/*/commits
+Disallow: /*/*/archive
+Disallow: /*/*/graph
+Disallow: /*/*/forks
+Disallow: /*/*/stars
+Disallow: /*/*/watchers
+Disallow: /*/*/activity
+Disallow: /explore

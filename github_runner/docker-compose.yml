@@ -17,28 +17,13 @@ services:
     container_name: ${CONTAINER_NAME:-github_runner}
     environment:
       <<: *runner-env
-      RUNNER_NAME: ${GITHUB_RUNNER_NAME:-homelab-github-runner}
-      RUNNER_SCOPE: ${GITHUB_RUNNER_SCOPE:-repo}
-      APP_LOGIN: ${GITHUB_RUNNER_APP_LOGIN:-kiskaadee}
-      REPO_URL: ${GITHUB_RUNNER_REPO_URL:-}
-      ORG_NAME: ${GITHUB_RUNNER_ORG_NAME:-}
+      RUNNER_NAME: ${GITHUB_RUNNER_NAME:-homelab-runner-canopy}
+      RUNNER_SCOPE: org
+      APP_LOGIN: canopy-homelab
+      ORG_NAME: canopy-homelab
     volumes:
-      - ../../var/lib/homelab/github_runner:/data
+      - ../../var/lib/homelab/github_runner/canopy-homelab:/data
       - nix-store:/nix
-
-  # To add an organization runner later (reusing the same built image, App ID/key, and nix-store):
-  # github_runner_canopy:
-  #   <<: *runner-common
-  #   container_name: github_runner_canopy
-  #   environment:
-  #     <<: *runner-env
-  #     RUNNER_NAME: homelab-runner-canopy
-  #     RUNNER_SCOPE: org
-  #     APP_LOGIN: canopy
-  #     ORG_NAME: canopy
-  #   volumes:
-  #     - ../../var/lib/homelab/github_runner/canopy:/data
-  #     - nix-store:/nix
 
 volumes:
   nix-store: {}
